@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>قائمة أمنيات · Wishlist – رَف Raf</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 24px;
+           color: #2b2723; background: #f6f1ea; line-height: 1.6; }
+    h1 { color: #a5503a; margin-bottom: 4px; }
+    .sub { color: #6f675f; margin-top: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; margin-top: 24px; }
+    .book { background: #fffcf7; border: 1px solid #e9e1d6; border-radius: 14px; padding: 10px; }
+    .cover { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 6px; background: #f0ddd3; display: block; }
+    .title { font-weight: 700; margin: 8px 0 0; font-size: 14px; }
+    .author { color: #6f675f; font-size: 12px; margin: 2px 0 0; }
+    #msg { margin-top: 24px; color: #6f675f; }
+  </style>
+</head>
+<body>
+  <h1 id="title">…</h1>
+  <p class="sub" id="count"></p>
+  <div id="msg"></div>
+  <div class="grid" id="books"></div>
+
+<script>
+  // Fill these two from your Firebase project (Project settings → General). The web API key is not a secret.
+  const PROJECT_ID = 'YOUR_PROJECT_ID';
+  const API_KEY = 'YOUR_WEB_API_KEY';
+
+  const token = location.hash.slice(1);
+  const msg = document.getElementById('msg');
+  const str = (v) => (v && v.stringValue) || '';
+
+  async function load() {
+    if (!token) { msg.textContent = 'لا يوجد رابط · No link'; return; }
+    const url = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/shared_wishlists/${encodeURIComponent(token)}?key=${API_KEY}`;
+    const res = await fetch(url);
+    if (!res.ok) { msg.textContent = 'هذا الرابط لم يعد يعمل · This link is no longer available'; return; }
+    const doc = await res.json();
+    const f = doc.fields || {};
+    document.getElementById('title').textContent = str(f.title) || 'Wishlist';
+    const items = ((f.books && f.books.arrayValue && f.books.arrayValue.values) || []).map(v => v.mapValue.fields || {});
+    document.getElementById('count').textContent = items.length + ' 📚';
+    const grid = document.getElementById('books');
+    for (const b of items) {
+      const card = document.createElement('div'); card.className = 'book';
+      const cover = str(b.coverUrl);
+      if (cover.startsWith('https://')) {           // only https images; text is set with textContent (no HTML injection)
+        const img = document.createElement('img'); img.className = 'cover'; img.src = cover; img.loading = 'lazy'; img.alt = '';
+        card.appendChild(img);
+      } else {
+        const ph = document.createElement('div'); ph.className = 'cover'; card.appendChild(ph);
+      }
+      const t = document.createElement('p'); t.className = 'title'; t.textContent = str(b.title); card.appendChild(t);
+      const a = document.createElement('p'); a.className = 'author'; a.textContent = str(b.author); card.appendChild(a);
+      grid.appendChild(card);
+    }
+  }
+  load().catch(() => { msg.textContent = 'تعذّر التحميل · Could not load'; });
+</script>
+</body>
+</html>
