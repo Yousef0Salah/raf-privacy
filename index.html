@@ -1,78 +1,63 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="auto">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>سياسة الخصوصية – رَف</title>
+  <title>قائمة أمنيات · Wishlist – رَف Raf</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto;
-           padding: 24px; line-height: 1.8; color: #2b2723; background: #f6f1ea; }
-    h1, h2 { color: #a5503a; }
-    section { border-top: 1px solid #e0d6c8; margin-top: 32px; padding-top: 8px; }
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 24px;
+           color: #2b2723; background: #f6f1ea; line-height: 1.6; }
+    h1 { color: #a5503a; margin-bottom: 4px; }
+    .sub { color: #6f675f; margin-top: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; margin-top: 24px; }
+    .book { background: #fffcf7; border: 1px solid #e9e1d6; border-radius: 14px; padding: 10px; }
+    .cover { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 6px; background: #f0ddd3; display: block; }
+    .title { font-weight: 700; margin: 8px 0 0; font-size: 14px; }
+    .author { color: #6f675f; font-size: 12px; margin: 2px 0 0; }
+    #msg { margin-top: 24px; color: #6f675f; }
   </style>
 </head>
 <body>
+  <h1 id="title">…</h1>
+  <p class="sub" id="count"></p>
+  <div id="msg"></div>
+  <div class="grid" id="books"></div>
 
-<section dir="rtl" lang="ar">
-  <h1>سياسة الخصوصية – تطبيق رَف (مكتبة البيت)</h1>
-  <p>آخر تحديث: [التاريخ]</p>
+<script>
+  // Fill these two from your Firebase project (Project settings → General). The web API key is not a secret.
+  const PROJECT_ID = 'YOUR_PROJECT_ID';
+  const API_KEY = 'YOUR_WEB_API_KEY';
 
-  <h2>البيانات التي نجمعها</h2>
-  <ul>
-    <li><b>الحساب:</b> البريد الإلكتروني والاسم وكلمة المرور (تُدار عبر Firebase Authentication، ولا نرى كلمة مرورك).</li>
-    <li><b>بيانات مكتبتك:</b> الكتب والرفوف وقوائم الأمنيات، وتشمل الأسعار والتواريخ والملاحظات.</li>
-    <li><b>الإعارة:</b> أسماء الأشخاص الذين أعرتهم كتبًا أو استعرت منهم، وتواريخ الإعارة. تُخزَّن كما أدخلتها أنت.</li>
-    <li><b>الصور:</b> صور أغلفة الكتب التي تختارها، وتُرفع إلى التخزين السحابي.</li>
-    <li><b>البحث:</b> نص البحث أو رقم ISBN يُرسل إلى خدمة Google Books لجلب بيانات الكتاب.</li>
-  </ul>
+  const token = location.hash.slice(1);
+  const msg = document.getElementById('msg');
+  const str = (v) => (v && v.stringValue) || '';
 
-  <h2>الأذونات</h2>
-  <p>الكاميرا لمسح الرموز والتقاط أغلفة الكتب، ومعرض الصور لاختيار الغلاف. لا نستخدمهما لأي غرض آخر.</p>
-
-  <h2>كيف نستخدم البيانات</h2>
-  <p>فقط لتشغيل التطبيق: عرض مكتبتك ومزامنتها بين أجهزتك وتحليلاتك الشخصية داخل التطبيق.
-  لا نبيع بياناتك، ولا نعرض إعلانات، ولا نستخدم أدوات تتبع تسويقية.</p>
-
-  <h2>الجهات الخارجية</h2>
-  <p>نستخدم خدمات Google وFirebase (المصادقة، قاعدة البيانات، التخزين، App Check) وخدمة Google Books.
-  تخضع هذه الخدمات لسياسات الخصوصية الخاصة بها.</p>
-
-  <h2 id="delete">حذف حسابك وبياناتك</h2>
-  <p>من داخل التطبيق: <b>حسابي ← حذف الحساب</b>، فتُحذف نهائيًا كل بياناتك وصورك من السحابة ومن الجهاز.
-  أو راسلنا على [بريدك] من البريد المسجّل في حسابك، وسنحذفه خلال [30] يومًا.</p>
-
-  <h2>الأطفال</h2>
-  <p>التطبيق غير موجّه لمن هم دون [13] عامًا.</p>
-
-  <h2>التغييرات والتواصل</h2>
-  <p>قد نحدّث هذه السياسة، وسيظهر تاريخ آخر تحديث أعلاه. للأسئلة: [بريدك].</p>
-</section>
-
-<section dir="ltr" lang="en">
-  <h1>Privacy Policy – Raf (Home Library)</h1>
-  <p>Last updated: [date]</p>
-  <h2>Data we collect</h2>
-  <ul>
-    <li><b>Account:</b> email, name and password (handled by Firebase Authentication; we never see your password).</li>
-    <li><b>Your library:</b> books, shelves and wishlist, including prices, dates and notes.</li>
-    <li><b>Lending:</b> names of people you lent books to or borrowed from, and loan dates, as you enter them.</li>
-    <li><b>Photos:</b> book cover photos you choose, uploaded to cloud storage.</li>
-    <li><b>Search:</b> your search text or ISBN is sent to Google Books to fetch book details.</li>
-  </ul>
-  <h2>Permissions</h2>
-  <p>Camera (scan codes, photograph covers) and photo gallery (pick a cover). Used for nothing else.</p>
-  <h2>How we use it</h2>
-  <p>Only to run the app: show and sync your library and your personal insights. We don't sell your data, show ads or use marketing trackers.</p>
-  <h2>Third parties</h2>
-  <p>Google and Firebase services (Authentication, Firestore, Storage, App Check) and Google Books, under their own privacy policies.</p>
-  <h2 id="delete-en">Delete your account and data</h2>
-  <p>In the app: <b>Account → Delete account</b> permanently removes all your data and photos from the cloud and the device.
-  Or email [your email] from your registered address and we'll delete it within [30] days.</p>
-  <h2>Children</h2>
-  <p>Not directed to children under [13].</p>
-  <h2>Changes and contact</h2>
-  <p>We may update this policy; the date above will change. Questions: [your email].</p>
-</section>
-
+  async function load() {
+    if (!token) { msg.textContent = 'لا يوجد رابط · No link'; return; }
+    const url = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/shared_wishlists/${encodeURIComponent(token)}?key=${API_KEY}`;
+    const res = await fetch(url);
+    if (!res.ok) { msg.textContent = 'هذا الرابط لم يعد يعمل · This link is no longer available'; return; }
+    const doc = await res.json();
+    const f = doc.fields || {};
+    document.getElementById('title').textContent = str(f.title) || 'Wishlist';
+    const items = ((f.books && f.books.arrayValue && f.books.arrayValue.values) || []).map(v => v.mapValue.fields || {});
+    document.getElementById('count').textContent = items.length + ' 📚';
+    const grid = document.getElementById('books');
+    for (const b of items) {
+      const card = document.createElement('div'); card.className = 'book';
+      const cover = str(b.coverUrl);
+      if (cover.startsWith('https://')) {           // only https images; text is set with textContent (no HTML injection)
+        const img = document.createElement('img'); img.className = 'cover'; img.src = cover; img.loading = 'lazy'; img.alt = '';
+        card.appendChild(img);
+      } else {
+        const ph = document.createElement('div'); ph.className = 'cover'; card.appendChild(ph);
+      }
+      const t = document.createElement('p'); t.className = 'title'; t.textContent = str(b.title); card.appendChild(t);
+      const a = document.createElement('p'); a.className = 'author'; a.textContent = str(b.author); card.appendChild(a);
+      grid.appendChild(card);
+    }
+  }
+  load().catch(() => { msg.textContent = 'تعذّر التحميل · Could not load'; });
+</script>
 </body>
 </html>
